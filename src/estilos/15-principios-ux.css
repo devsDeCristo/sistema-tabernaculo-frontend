@@ -1,0 +1,85 @@
+/* princípios de UI/UX: exagero, sequência, elástico, resposta rápida, antecipação, continuidade, destaque único, ação secundária, frequência de uso e Lei de Fitts */
+:root{--mola:cubic-bezier(.3,1.6,.45,1)}
+/* antecipação: o botão recua ao ser apertado, e a seta puxa para trás antes de partir */
+.btn,.cta,.lgn,.sbtns button,.idx button,.seg button,.chipb,.row .ra,.pager a{transition:scale .18s var(--ease),background .3s,color .3s,transform .3s var(--ease)}
+:is(.btn,.cta,.lgn,.sbtns button,.idx button,.seg button,.chipb,.pager a,.go,a.ec,.dipc):active{scale:.96;transition-duration:.08s}
+.ar{display:inline-block;transition:translate .16s var(--ease)}
+:is(.go,.cta):active .ar{translate:-5px 0}
+.cta.vai .ar{animation:parte .15s ease-in forwards}.go.vai .ar{animation:parte2 .15s ease-in forwards}
+@keyframes parte{35%{translate:-6px 0;opacity:1}100%{translate:18px 0;opacity:0}}
+@keyframes parte2{35%{translate:-9px 0}100%{translate:46px 0}}
+/* destaque único: o próximo encontro é o único cartão cheio */
+a.ec.prox{background:var(--ac);border-color:var(--ac);color:var(--act,#fff);box-shadow:0 16px 34px -16px #000a}
+a.ec.prox :is(.no,.dt){color:inherit}a.ec.prox .chip{border-color:currentColor;color:inherit}
+.ec.lock.prox{opacity:1;border:2px solid var(--ac)}
+.row.aqui .ra{background:var(--gold);border-color:var(--gold);color:#1b1206}
+.aq{font-style:normal;font-weight:700;font-size:.86em;color:#1b1206;background:var(--gold);padding:2px 9px;border-radius:99px;margin-right:4px;white-space:nowrap}
+/* continuidade: o cartão chega, e a tenda, o carimbo e a insígnia ainda se acomodam */
+.js .tk.rv.in:not(.ja) .tk-path svg{animation:tk-anda 1s .3s cubic-bezier(.45,0,.2,1) backwards}
+@keyframes tk-anda{0%{left:17px;rotate:0deg}14%{left:11px;rotate:-9deg}70%{left:var(--x);rotate:10deg}84%{rotate:-5deg}94%{rotate:2deg}100%{left:var(--x);rotate:0deg}}
+.js .tk.rv.in:not(.ja) .stamp{animation:carimba .42s .75s var(--ease) backwards}
+@keyframes carimba{0%{opacity:0;scale:2.1}60%{opacity:1;scale:.92}100%{scale:1}}
+.js .bd.rv.in:not(.ja) svg{transform-origin:50% 0;animation:pendulo 1.1s calc(var(--d,0ms) + .22s) ease-out backwards}
+@keyframes pendulo{0%{rotate:0deg}22%{rotate:7deg}48%{rotate:-4.5deg}70%{rotate:2.4deg}86%{rotate:-1deg}100%{rotate:0deg}}
+/* ação secundária: a barra enche depois que a insígnia chega */
+.js .bd.rv.in:not(.ja) .pg i{transform-origin:0 50%;animation:enche .7s calc(var(--d,0ms) + .45s) var(--ease) backwards}
+@keyframes enche{from{transform:scaleX(0)}}
+/* sequência: passagens e perguntas entram uma depois da outra */
+.js .card.rv.in:not(.ja) :is(.pass span,ol.q li){animation:entra .32s var(--ease) backwards}
+.js .card.rv.in:not(.ja) :is(.pass span,ol.q li):nth-child(2){animation-delay:60ms}
+.js .card.rv.in:not(.ja) :is(.pass span,ol.q li):nth-child(3){animation-delay:.12s}
+.js .card.rv.in:not(.ja) :is(.pass span,ol.q li):nth-child(4){animation-delay:.18s}
+.js .card.rv.in:not(.ja) :is(.pass span,ol.q li):nth-child(n+5){animation-delay:.24s}
+@keyframes entra{from{opacity:0;translate:0 12px}}
+/* frequência de uso: entrada completa uma vez por semana; nas outras visitas, curta */
+.js.volta .rv{transform:translateY(8px);transition:opacity .22s,transform .22s var(--ease)}
+.js.volta .note-c.rv{transform:rotate(var(--q,var(--r)))}.js.volta .bd.rv{transform:none}
+.js.volta .rv.in:not(.note-c){transform:none}
+.js.volta .rv.in :is(.tk-path svg,.stamp,.pass span,ol.q li,.pg i),.js.volta .bd.rv.in svg{animation:none!important}
+.js.volta .seal{animation:none}
+/* Lei de Fitts: alvos maiores e mais perto do dedo */
+.dots a{position:relative}.dots a::after{content:"";position:absolute;inset:-6px -16px}
+.idx button,.chipb,#prevbar button{min-height:44px}
+.mine .chk{min-height:60px;padding:0 18px;border-radius:16px;border:2px solid var(--gold);background:var(--soft);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .2s,color .2s,scale .18s var(--ease)}
+.mine .chk:active{scale:.97}.mine .chk input{width:28px;height:28px;flex:none;accent-color:#0b1530;transition:scale .15s}
+.mine .chk:active input{scale:.8}
+.mine .chk:has(input:checked){background:var(--gold);color:#1b1206}
+@media(max-width:700px){.mine .links2 .btn{flex:1 1 100%;justify-content:center;min-height:54px}.sbtns button{width:52px;height:52px}}
+/* exagero: a marca de concluído salta */
+.chk.pop input{animation:pop .5s var(--ease)}
+@keyframes pop{0%{scale:.7}38%{scale:1.5}62%{scale:.9}80%{scale:1.08}100%{scale:1}}
+/* encontro concluído: contagem e barra */
+#passo{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:66;width:min(420px,calc(100% - 24px));display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px 14px 14px;border-radius:20px;background:var(--night);color:#f6f0e4;box-shadow:0 18px 50px #0007;pointer-events:none;animation:passo .42s var(--mola)}
+body:has(#prevbar) #passo{bottom:84px}
+#passo.sai{opacity:0;transition:opacity .2s}
+@keyframes passo{from{opacity:0;transform:translateY(40px) scale(.92)}}
+#passo>svg{width:58px;height:58px;animation:pendulo 1.1s .2s ease-out backwards}
+#passo b{display:block;font:400 22px/1.1 var(--serif)}#passo small{display:block;font-size:13px;color:#c4ccdb}
+#passo .bar{display:block;height:6px;border-radius:9px;background:#ffffff26;overflow:hidden;margin-top:8px}
+#passo .bar i{display:block;height:100%;width:100%;background:var(--gold);border-radius:9px;transform-origin:0 50%;transform:scaleX(var(--ate));animation:barra .6s .25s var(--ease) backwards}
+@keyframes barra{from{transform:scaleX(var(--de))}}
+#passo .num{position:relative;font:800 30px/1 var(--disp);letter-spacing:-.03em}
+#passo .num u{position:absolute;right:0;top:-6px;text-decoration:none;font-size:18px;color:var(--gold);opacity:0;animation:mais 1s .2s ease-out}
+@keyframes mais{0%{opacity:0;translate:0 6px}25%{opacity:1}100%{opacity:0;translate:0 -22px}}
+/* estação concluída: a comemoração completa, só uma vez por estação */
+#festa{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:none;color:#f6f0e4;overflow:auto}
+#festa::backdrop{background:#070d1f}
+body:has(#passo,#festa) .toast{opacity:0!important}
+#festa[open]{display:grid;place-items:center}
+.fs{position:relative;text-align:center;padding:28px 22px;width:min(460px,100%)}
+.fs .lz2{position:relative;width:min(240px,56vw,32svh);aspect-ratio:1;margin:clamp(20px,6svh,52px) auto clamp(48px,9svh,66px)}
+.fs .lz2>svg{position:absolute;inset:0;width:100%;height:100%}
+.fs .lz2>.in2{animation:cai .8s .12s cubic-bezier(.3,.8,.35,1) backwards}
+@keyframes cai{0%{opacity:0;transform:scale(.55) translateY(30px)}18%{opacity:1;transform:scale(.45) translateY(44px)}55%{transform:scale(1.28) rotate(7deg)}74%{transform:scale(.93) rotate(-3deg)}89%{transform:scale(1.03)}100%{transform:none}}
+.fs .ra2{overflow:visible}.fs .ra2 line{stroke:var(--fa);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:26;opacity:.9;animation:raia .7s calc(.5s + var(--i) * 12ms) var(--ease) backwards}
+@keyframes raia{from{stroke-dashoffset:26;opacity:0}}
+.fs .sobe{animation:entra .38s var(--ease) backwards}
+.fs small{display:block;font:700 13px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--fa)}
+.fs h2{font:400 clamp(44px,12vw,68px)/.95 var(--serif);letter-spacing:-.02em;margin:8px 0 10px}
+.fs p{color:#c4ccdb;margin:0 0 22px}
+.fs .bt{display:grid;gap:10px}
+.fs .bt>*{min-height:56px;border-radius:16px;border:0;font-weight:700;display:grid;place-items:center;text-decoration:none;transition:scale .18s var(--ease)}
+.fs .bt>*:active{scale:.96}.fs .bt a{background:var(--gold);color:#1b1206}.fs .bt button{background:#ffffff1a;color:#f6f0e4}
+/* com as animações pausadas, tudo aparece parado e completo */
+html.paused :is(#passo,#passo *,#festa *,.tk-path svg,.stamp,.bd.rv svg,.bd .pg i,.card.rv *,.chk input,.seal,#app){animation:none!important}
+@media(hover:none){.row.aqui:hover .ra{background:var(--gold);color:#1b1206}}

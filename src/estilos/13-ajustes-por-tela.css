@@ -1,0 +1,25 @@
+/* ajustes finos por tamanho de tela */
+@media(max-width:700px){
+ body:not([data-view=home]) .fnav .logo{display:none}
+ .fnav .links{margin-left:0;flex:1 1 auto;-webkit-mask-image:none;mask-image:none}
+}
+@media(max-width:480px){
+ .wc .hd{grid-template-columns:minmax(128px,1fr) minmax(64px,120px)}
+ .rt b{font-size:34px}.ph2{padding:20px 14px 14px}.wc{padding:18px 16px}.perf{margin-inline:-16px}
+ .sec{padding-top:84px}.sec h2,.ins h2,.ix h2,.mk h2{overflow-wrap:break-word}
+ textarea{min-height:110px}
+}
+@media(max-width:360px){
+ .fnav .links .nl,.fnav .links a{padding:10px 6px;font-size:13px}.lgn{padding:0 9px;font-size:13px}
+ .tk-r{gap:8px}.tk-r b{font-size:38px!important}.rt b{font-size:28px}.arc{font-size:11px}.rt small{font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .concept .stick{padding-top:70px}.gb{max-width:44ch;font-size:clamp(19px,6.6svh,28px)}
+ .concept .card2{padding:30px 40px 12px}.concept .pe{margin-top:34px}
+ .fnav{top:6px}.cv{--h:calc(100svh - 60px)}
+ .pqg .lf{position:static}
+}
+/* toque: sem efeitos de passar o mouse presos na tela e sem zoom no duplo toque */
+@media(hover:none){a.ec:hover,.dipc:hover,.pl:hover,.row:hover .ra,.bd:hover svg{transform:none}.row:hover b{font-style:normal}}
+a,button,input,textarea,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:#e8a93c33}
+.shelf,.idx,.links{-webkit-overflow-scrolling:touch}

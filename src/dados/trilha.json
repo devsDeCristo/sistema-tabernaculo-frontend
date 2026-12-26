@@ -1,0 +1,10 @@
+{
+  "turma": "Turma 2027",
+  "blocos": [
+    {"n": 0, "nome": "Introdução", "tenda": "A tenda erguida", "livros": [], "mov": "Há um propósito na nossa jornada: discipulado é imitar Cristo, não um curso com data para acabar."},
+    {"n": 1, "nome": "Quem sou eu? Identidade e imagem", "tenda": "A porta", "tom": "Empático, desconstrucionista e libertador", "livros": ["JesusCopy · Douglas Gonçalves", "Quem é Jesus · Alessandro Vilas Boas", "Como se tornar um cristão inútil · Rodrigo Bibo"], "mov": "De dentro para fora: do repouso de ser filho à vida transformada pela redenção."},
+    {"n": 2, "nome": "Eu como discípulo: caminhada e caráter", "tenda": "O altar e a pia", "tom": "Desafiador, sóbrio e profundamente bíblico", "livros": ["O Discipulado · Dietrich Bonhoeffer", "O Verdadeiro Evangelho · Paul Washer", "Celebração da Disciplina · Richard Foster", "O Deus que destrói sonhos · Rodrigo Bibo"], "mov": "Da rendição para a disciplina: o custo do chamado, as disciplinas espirituais, a mordomia e o caráter."},
+    {"n": 3, "nome": "A Igreja: comunidade e corpo", "tenda": "O Lugar Santo", "tom": "Acolhedor, comunitário e eclesiástico", "livros": ["O Reino de Ponta-Cabeça · Donald Kraybill", "Confissão de fé da IC"], "mov": "Do individual para o coletivo: o corpo de Cristo, o papel de cada membro, o serviço e a comunhão."},
+    {"n": 4, "nome": "Reino e missão no mundo", "tenda": "A nuvem se move", "tom": "Visionário, mobilizador e pastoral", "livros": ["O Discípulo Radical · John Stott", "A Formação de um Discípulo · Keith Phillips"], "mov": "Da igreja para o mundo: o Reino no cotidiano, a fé no trabalho e no estudo, a contracultura e o legado."}
+  ]
+}

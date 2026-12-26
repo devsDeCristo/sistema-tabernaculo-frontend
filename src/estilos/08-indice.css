@@ -1,0 +1,47 @@
+.ix{padding:100px 0 110px}
+.ix h2{font-size:clamp(34px,5vw,60px);max-width:22ch}
+.rows{margin-top:30px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) 56px;align-items:center;gap:14px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
+.row .rn svg{width:52px;height:52px}
+.row b{display:block;font:400 clamp(40px,6.6vw,92px)/1 var(--serif);letter-spacing:-.025em}
+.row small{display:block;color:var(--mut);font-size:15px;margin-top:6px}
+.row .ra{width:56px;height:36px;border-radius:99px;border:1px solid var(--line);display:grid;place-items:center;font-weight:600;transition:background .3s,color .3s,transform .3s var(--ease)}
+.row:hover .ra{background:var(--ink);color:var(--bg);transform:translateX(4px)}
+.row:hover b{font-style:italic}
+.est{--bg2:var(--night);--fg:#f6f0e4;--mu:#c4ccdb;--ac:var(--gold);--cd:#ffffff12;--cl:#ffffff1f;background:var(--bg2);color:var(--fg);padding:clamp(80px,12vh,140px) 0}
+.est.b1{--bg2:light-dark(#efe7d8,#151a26);--fg:var(--ink);--mu:var(--mut);--ac:var(--blue);--cd:light-dark(#ffffffcc,#ffffff0d);--cl:light-dark(#e3d8c4,#ffffff1a)}
+.est.b2{--bg2:#2b1a12;--ac:#f0a640;--mu:#d9c3b0}
+.est.b3{--bg2:#2c1640;--ac:#f2c25a;--mu:#d6c4e4}
+.est.b4{--bg2:light-dark(#e2ebf4,#101a28);--fg:var(--ink);--mu:var(--mut);--ac:var(--red);--cd:light-dark(#ffffffcc,#ffffff0d);--cl:light-dark(#cbd8e6,#ffffff1a)}
+.est .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.est .num{font:800 clamp(18px,2vw,22px)/1 var(--disp);color:var(--ac)}
+.est h2{font:400 clamp(64px,12vw,172px)/.86 var(--serif);letter-spacing:-.03em;margin:10px 0 16px}
+.est .nm{font:700 clamp(20px,2.4vw,28px)/1.2 var(--disp);letter-spacing:-.02em}
+.est .mv{color:var(--mu);max-width:52ch;font-size:clamp(17px,1.7vw,19px)}
+.est .lib{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.est .lib span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--cd);border:1px solid var(--cl)}
+.est .tom{font-size:14px;color:var(--mu);margin-top:10px}
+.est .ic{width:clamp(120px,16vw,200px);height:auto}
+@media(max-width:640px){.est .top{grid-template-columns:1fr;gap:6px}.est .top>div:last-child{order:-1}.est .ic{width:104px}}
+.shelf{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding:4px 2px 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+.shelf::-webkit-scrollbar{display:none}
+.shelf>.ec{flex:0 0 min(80%,290px);scroll-snap-align:start}
+.sbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.sbtns button{width:46px;height:46px;border-radius:50%;border:1px solid var(--cl);background:var(--cd);color:inherit;font-size:18px}
+.ec{display:flex;flex-direction:column;gap:10px;min-height:200px;padding:20px;border-radius:22px;background:var(--cd);border:1px solid var(--cl);text-decoration:none;transition:transform .3s var(--ease)}
+a.ec:hover{transform:translateY(-4px)}
+.ec .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ec .no{font:800 15px/1 var(--disp);color:var(--ac)}
+.ec h3{font-size:clamp(21px,2.1vw,24px);letter-spacing:-.025em;line-height:1.12}
+.ec .dt{margin-top:auto;font-size:14px;color:var(--mu)}
+.ec.lock{opacity:.5}
+.ec.ok .no::after{content:" ✓ concluído";font-weight:600;font-size:13px}
+.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--cl,var(--line));white-space:nowrap}
+.chip.r{color:var(--ac,var(--red));border-color:currentColor}
+.sway{transform-origin:50% 0;transform-box:fill-box;animation:sway 4s infinite ease-in-out}.sway2{animation-delay:-2s}
+@keyframes sway{50%{transform:skewX(4deg)}}
+.pc{animation:pcin 7s infinite var(--ease)}.pc0{--tx:-14px;--ty:-14px}.pc1{--tx:14px;--ty:-14px;animation-delay:.15s}.pc2{--tx:-14px;--ty:14px;animation-delay:.3s}.pc3{--tx:14px;--ty:14px;animation-delay:.45s}
+@keyframes pcin{0%{transform:translate(var(--tx),var(--ty));opacity:0}18%,88%{transform:none;opacity:1}100%{transform:none;opacity:1}}
+.glowx{animation:gx 7s infinite ease-in-out}@keyframes gx{0%,22%{opacity:0}40%,70%{opacity:1}92%,100%{opacity:0}}
+.rip{transform-origin:center;transform-box:fill-box;animation:rip 2.6s infinite ease-out}.rip2{animation-delay:1.3s}
+@keyframes rip{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.4);opacity:0}}
